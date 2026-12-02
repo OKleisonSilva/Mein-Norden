@@ -265,14 +265,16 @@
 
       document.getElementById('local-time').textContent = now.toLocaleTimeString('de-DE', {
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        second: '2-digit',
       });
       document.getElementById('local-zone').textContent = userZone;
 
       document.getElementById('brazil-time').textContent = now.toLocaleTimeString('pt-BR', {
         timeZone: 'America/Sao_Paulo',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
+        second: '2-digit',
       });
     }
     updateClocks();
