@@ -1,0 +1,289 @@
+/* =========================================================
+   1. VARIÁVEIS DE COR (Paleta do Mein Norden)
+   Centraliza todas as cores. Se quiser mudar o tom de roxo
+   no futuro, basta alterar aqui e muda no site todo.
+   ========================================================= */
+:root {
+  --bg: #0b0b0f;          /* Fundo principal escuro (estilo AMOLED) */
+  --card: #14141d;        /* Fundo dos cartões */
+  --border: #242436;      /* Borda sutil dos elementos */
+  --purple: #8b5cf6;      /* Roxo principal (destaques e brilho) */
+  --purple-glow: rgba(139, 92, 246, 0.25);
+  --text: #f3f4f6;        /* Texto claro principal */
+  --muted: #9ca3af;       /* Texto secundário (títulos menores e descrições) */
+  --success: #10b981;     /* Verde para futuras metas concluídas */
+}
+
+/* =========================================================
+   2. RESET & CONFIGURAÇÃO GERAL DA PÁGINA
+   ========================================================= */
+* {
+  box-sizing: border-box; /* Evita que padding estoure a largura das caixas */
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;      /* Ocupa no mínimo a altura total da tela */
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* Centraliza o painel na horizontal */
+}
+
+/* =========================================================
+   3. CABEÇALHO (Título MEIN NORDEN + Badge Mark 01)
+   ========================================================= */
+header {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  justify-content: space-between; /* Empurra o título para a esquerda e a badge para a direita */
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+header h1 span {
+  color: var(--purple);   /* Destaca a palavra NORDEN em roxo */
+}
+
+.badge {
+  background: var(--purple-glow);
+  color: #c4b5fd;
+  border: 1px solid var(--purple);
+  padding: 4px 12px;
+  border-radius: 999px;   /* Formato de pílula arredondada */
+  font-size: 0.8rem;
+}
+
+/* =========================================================
+   4. GRADE PRINCIPAL DO DASHBOARD (Desktop / Nitro 5)
+   ========================================================= */
+.dashboard {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr; /* Coluna 1 (Relógio) menor, Coluna 2 (Jornada) maior */
+  gap: 20px;                        /* Espaçamento entre os cartões */
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.card h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* =========================================================
+   5. RELÓGIO DUPLO (Alemanha / Natal-Brasil)
+   ========================================================= */
+.clock-local {
+  font-size: 2.6rem;      /* Ajustado levemente para caber bem com os segundos */
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.clock-zone {
+  font-size: 0.85rem;
+  color: var(--purple);
+  margin-bottom: 18px;
+}
+
+.clock-home {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.clock-home strong {
+  font-size: 1.25rem;
+  color: #c4b5fd;
+}
+
+/* =========================================================
+   6. MAPA DA JORNADA DO HERÓI (Marcos Clicáveis)
+   ========================================================= */
+.journey-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: #101018;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;        /* Cursor de mão indicando item clicável */
+  transition: all 0.2s ease;
+}
+
+.node:hover {
+  border-color: var(--purple);
+}
+
+.node-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;     /* Bolinha indicadora de progresso */
+  border: 2px solid var(--muted);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+/* Quando o JS adiciona a classe .done ao clicar */
+.node.done {
+  border-color: var(--purple);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.node.done .node-dot {
+  background: var(--purple);
+  border-color: var(--purple);
+  box-shadow: 0 0 12px var(--purple); /* Brilho roxo de conquista ativa */
+}
+
+.node-info h3 {
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.node-info p {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* =========================================================
+   7. WIDGET FLUTUANTE HEIMDALL MARK 01 (Canto Inferior)
+   ========================================================= */
+.heimdall-dock {
+  position: fixed;        /* Mantém fixo na tela mesmo quando rolar a página */
+  bottom: 24px;
+  left: 24px;
+  z-index: 999;           /* Garante que fique sempre por cima de outros elementos */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  animation: floatIdle 3.5s ease-in-out infinite; /* Flutuação contínua */
+}
+
+.heimdall-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpin 22s linear infinite;
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.heimdall-dock.is-active .heimdall-eye {
+  filter: drop-shadow(0 0 8px #c084fc);
+  transform: scale(1.2);
+}
+
+.heimdall-head {
+  width: 76px;
+  height: 76px;
+  filter: drop-shadow(0 8px 18px rgba(139, 92, 246, 0.35));
+  transition: transform 0.25s ease;
+}
+
+.heimdall-dock:hover .heimdall-head {
+  transform: scale(1.08); /* Cresce levemente ao passar o mouse */
+}
+
+/* Movimento suave de sobe e desce (aguardando interação) */
+@keyframes floatIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Animação dos olhos piscando */
+.heimdall-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blinkEye 5s infinite;
+}
+
+@keyframes blinkEye {
+  0%, 92%, 96%, 100% { transform: scaleY(1); }
+  94%, 98% { transform: scaleY(0.1); }
+}
+
+.heimdall-status {
+  margin-top: 6px;
+  min-width: 74px;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: #c4b5fd;
+  background: rgba(20, 20, 29, 0.9);
+  border: 1px solid #242436;
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: opacity 0.14s ease;
+}
+
+.heimdall-status.is-fading {
+  opacity: 0;
+}
+
+/* =========================================================
+   8. RESPONSIVIDADE (Galaxy A15 & Tela Redonda Waveshare)
+   ========================================================= */
+/* Celular (Galaxy A15): coloca os cartões um embaixo do outro */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 120px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .heimdall-dock {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .heimdall-head {
+    width: 56px;
+    height: 56px;
+  }
+
+  .heimdall-status {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+    min-width: 60px;
+  }
+}
